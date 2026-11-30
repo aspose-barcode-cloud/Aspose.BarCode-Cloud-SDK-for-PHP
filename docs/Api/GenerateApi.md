@@ -37,10 +37,10 @@ $apiInstance = new Aspose\BarCode\Api\GenerateApi(
     new GuzzleHttp\Client(),
     $config
 );
-$barcode_type = new \Aspose\BarCode\Model\\AsposeBarCodeModelEncodeBarcodeType(); // \AsposeBarCodeModelEncodeBarcodeType | Type of barcode to generate.
+$barcode_type = new \Aspose\BarCode\Model\EncodeBarcodeType(); // \Aspose\BarCode\Model\EncodeBarcodeType | Type of barcode to generate.
 $data = 'data_example'; // string | String that represents the data to encode.
-$data_type = new \Aspose\BarCode\Model\\AsposeBarCodeModelEncodeDataType(); // \AsposeBarCodeModelEncodeDataType | Type of data to encode. Default value: StringData.
-$image_format = new \Aspose\BarCode\Model\\AsposeBarCodeModelBarcodeImageFormat(); // \AsposeBarCodeModelBarcodeImageFormat | Barcode output image format. Default value: png.
+$data_type = new \Aspose\BarCode\Model\EncodeDataType(); // \Aspose\BarCode\Model\EncodeDataType | Type of data to encode. Default value: StringData.
+$image_format = new \Aspose\BarCode\Model\BarcodeImageFormat(); // \Aspose\BarCode\Model\BarcodeImageFormat | Barcode output image format. Default value: png.
 $text_location = new \Aspose\BarCode\Model\CodeLocation(); // \Aspose\BarCode\Model\CodeLocation | Specify the displayed text location. Set to CodeLocation.None to hide CodeText. Default value depends on BarcodeType: CodeLocation.Below for 1D barcodes and CodeLocation.None for 2D barcodes.
 $foreground_color = 'Black'; // string | Specify the display color for bars and content. Value: Color name from https://reference.aspose.com/drawing/net/system.drawing/color/ or ARGB value starting with #. For example: AliceBlue or #FF000000. Default value: Black.
 $background_color = 'White'; // string | Background color of the barcode image. Value: Color name from https://reference.aspose.com/drawing/net/system.drawing/color/ or ARGB value starting with #. For example: AliceBlue or #FF000000. Default value: White.
@@ -81,10 +81,10 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **barcode_type** | [**\AsposeBarCodeModelEncodeBarcodeType**](../Model/.md)| Type of barcode to generate. | |
+| **barcode_type** | [**\Aspose\BarCode\Model\EncodeBarcodeType**](../Model/.md)| Type of barcode to generate. | |
 | **data** | **string**| String that represents the data to encode. | |
-| **data_type** | [**\AsposeBarCodeModelEncodeDataType**](../Model/.md)| Type of data to encode. Default value: StringData. | [optional] [default to &#39;StringData&#39;] |
-| **image_format** | [**\AsposeBarCodeModelBarcodeImageFormat**](../Model/.md)| Barcode output image format. Default value: png. | [optional] [default to &#39;Png&#39;] |
+| **data_type** | [**\Aspose\BarCode\Model\EncodeDataType**](../Model/.md)| Type of data to encode. Default value: StringData. | [optional] [default to &#39;StringData&#39;] |
+| **image_format** | [**\Aspose\BarCode\Model\BarcodeImageFormat**](../Model/.md)| Barcode output image format. Default value: png. | [optional] [default to &#39;Png&#39;] |
 | **text_location** | [**\Aspose\BarCode\Model\CodeLocation**](../Model/.md)| Specify the displayed text location. Set to CodeLocation.None to hide CodeText. Default value depends on BarcodeType: CodeLocation.Below for 1D barcodes and CodeLocation.None for 2D barcodes. | [optional] |
 | **foreground_color** | **string**| Specify the display color for bars and content. Value: Color name from https://reference.aspose.com/drawing/net/system.drawing/color/ or ARGB value starting with #. For example: AliceBlue or #FF000000. Default value: Black. | [optional] [default to &#39;Black&#39;] |
 | **background_color** | **string**| Background color of the barcode image. Value: Color name from https://reference.aspose.com/drawing/net/system.drawing/color/ or ARGB value starting with #. For example: AliceBlue or #FF000000. Default value: White. | [optional] [default to &#39;White&#39;] |
