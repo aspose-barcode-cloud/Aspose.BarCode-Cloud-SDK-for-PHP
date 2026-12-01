@@ -216,10 +216,10 @@ class QrParams implements ArrayAccess
      */
     public function valid()
     {
-        if ($this->container['qr_aspect_ratio'] > 1) {
+        if (!is_null($this->container['qr_aspect_ratio']) && $this->container['qr_aspect_ratio'] > 1) {
             return false;
         }
-        if ($this->container['qr_aspect_ratio'] < 0.001) {
+        if (!is_null($this->container['qr_aspect_ratio']) && $this->container['qr_aspect_ratio'] < 0.001) {
             return false;
         }
         return true;

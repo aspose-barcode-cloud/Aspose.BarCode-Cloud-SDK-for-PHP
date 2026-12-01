@@ -170,11 +170,11 @@ class BatchGenerateRequest implements ArrayAccess
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
-        if ((count($this->container['items']) > 3)) {
+        if (!is_null($this->container['items']) && (count($this->container['items']) > 3)) {
             $invalidProperties[] = "invalid value for 'items', number of items must be less than or equal to 3.";
         }
 
-        if ((count($this->container['items']) < 1)) {
+        if (!is_null($this->container['items']) && (count($this->container['items']) < 1)) {
             $invalidProperties[] = "invalid value for 'items', number of items must be greater than or equal to 1.";
         }
 
@@ -245,6 +245,9 @@ class BatchGenerateRequest implements ArrayAccess
      */
     public function setItems($items)
     {
+        if (is_null($items)) {
+            throw new \InvalidArgumentException("'items' can't be null");
+        }
 
         if ((count($items) > 3)) {
             throw new \InvalidArgumentException('invalid value for $items when calling BatchGenerateRequest., number of items must be less than or equal to 3.');

@@ -228,10 +228,10 @@ class BarcodeImageParams implements ArrayAccess
      */
     public function valid()
     {
-        if ($this->container['resolution'] > 100000) {
+        if (!is_null($this->container['resolution']) && $this->container['resolution'] > 100000) {
             return false;
         }
-        if ($this->container['resolution'] < 1) {
+        if (!is_null($this->container['resolution']) && $this->container['resolution'] < 1) {
             return false;
         }
         return true;
