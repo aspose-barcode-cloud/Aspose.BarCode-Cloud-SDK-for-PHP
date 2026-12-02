@@ -256,22 +256,22 @@ class Pdf417Params implements ArrayAccess
      */
     public function valid()
     {
-        if ($this->container['pdf417_columns'] > 30) {
+        if (!is_null($this->container['pdf417_columns']) && $this->container['pdf417_columns'] > 30) {
             return false;
         }
-        if ($this->container['pdf417_columns'] < 0) {
+        if (!is_null($this->container['pdf417_columns']) && $this->container['pdf417_columns'] < 0) {
             return false;
         }
-        if ($this->container['pdf417_rows'] > 90) {
+        if (!is_null($this->container['pdf417_rows']) && $this->container['pdf417_rows'] > 90) {
             return false;
         }
-        if ($this->container['pdf417_rows'] < 0) {
+        if (!is_null($this->container['pdf417_rows']) && $this->container['pdf417_rows'] < 0) {
             return false;
         }
-        if ($this->container['pdf417_aspect_ratio'] > 10) {
+        if (!is_null($this->container['pdf417_aspect_ratio']) && $this->container['pdf417_aspect_ratio'] > 10) {
             return false;
         }
-        if ($this->container['pdf417_aspect_ratio'] < 2) {
+        if (!is_null($this->container['pdf417_aspect_ratio']) && $this->container['pdf417_aspect_ratio'] < 2) {
             return false;
         }
         return true;

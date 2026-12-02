@@ -164,7 +164,7 @@ class ScanBase64Request implements ArrayAccess
         if ($this->container['file_base64'] === null) {
             $invalidProperties[] = "'file_base64' can't be null";
         }
-        if ((strlen($this->container['file_base64']) < 1)) {
+        if (!is_null($this->container['file_base64']) && (strlen($this->container['file_base64']) < 1)) {
             $invalidProperties[] = "invalid value for 'file_base64', the character length must be bigger than or equal to 1.";
         }
 
@@ -208,6 +208,9 @@ class ScanBase64Request implements ArrayAccess
      */
     public function setFileBase64($file_base64)
     {
+        if (is_null($file_base64)) {
+            throw new \InvalidArgumentException("'file_base64' can't be null");
+        }
 
         if ((strlen($file_base64) < 1)) {
             throw new \InvalidArgumentException('invalid length for $file_base64 when calling ScanBase64Request., must be bigger than or equal to 1.');

@@ -170,7 +170,7 @@ class EncodeData implements ArrayAccess
         if ($this->container['data'] === null) {
             $invalidProperties[] = "'data' can't be null";
         }
-        if ((strlen($this->container['data']) < 1)) {
+        if (!is_null($this->container['data']) && (strlen($this->container['data']) < 1)) {
             $invalidProperties[] = "invalid value for 'data', the character length must be bigger than or equal to 1.";
         }
 
@@ -238,6 +238,9 @@ class EncodeData implements ArrayAccess
      */
     public function setData($data)
     {
+        if (is_null($data)) {
+            throw new \InvalidArgumentException("'data' can't be null");
+        }
 
         if ((strlen($data) < 1)) {
             throw new \InvalidArgumentException('invalid length for $data when calling EncodeData., must be bigger than or equal to 1.');
