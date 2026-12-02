@@ -94,6 +94,7 @@ jobs:
     needs: build
     runs-on: ${{ matrix.operating-system }}
     strategy:
+      fail-fast: false
       matrix:
         # Every PHP version on Linux; only the lowest and the latest on macOS and Windows.
         # See: https://www.php.net/supported-versions
@@ -108,7 +109,6 @@ jobs:
             php-versions: '8.1'
           - operating-system: macos-latest
             php-versions: '8.6'
-    continue-on-error: true
 
     name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }}
     steps:
