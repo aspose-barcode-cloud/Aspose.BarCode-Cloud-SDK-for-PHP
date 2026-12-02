@@ -185,11 +185,11 @@ class RecognizeBase64Request implements ArrayAccess
         if ($this->container['file_base64'] === null) {
             $invalidProperties[] = "'file_base64' can't be null";
         }
-        if ((strlen($this->container['file_base64']) > 28730982)) {
+        if (!is_null($this->container['file_base64']) && (strlen($this->container['file_base64']) > 28730982)) {
             $invalidProperties[] = "invalid value for 'file_base64', the character length must be smaller than or equal to 28730982.";
         }
 
-        if ((strlen($this->container['file_base64']) < 1)) {
+        if (!is_null($this->container['file_base64']) && (strlen($this->container['file_base64']) < 1)) {
             $invalidProperties[] = "invalid value for 'file_base64', the character length must be bigger than or equal to 1.";
         }
 
@@ -263,6 +263,9 @@ class RecognizeBase64Request implements ArrayAccess
      */
     public function setFileBase64($file_base64)
     {
+        if (is_null($file_base64)) {
+            throw new \InvalidArgumentException("'file_base64' can't be null");
+        }
         if ((strlen($file_base64) > 28730982)) {
             throw new \InvalidArgumentException('invalid length for $file_base64 when calling RecognizeBase64Request., must be smaller than or equal to 28730982.');
         }

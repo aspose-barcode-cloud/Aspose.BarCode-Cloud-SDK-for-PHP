@@ -189,10 +189,10 @@ class BatchGenerateItem implements ArrayAccess
      */
     public function valid()
     {
-        if (strlen($this->container['file_name']) > 255) {
+        if (!is_null($this->container['file_name']) && strlen($this->container['file_name']) > 255) {
             return false;
         }
-        if (strlen($this->container['file_name']) < 0) {
+        if (!is_null($this->container['file_name']) && strlen($this->container['file_name']) < 0) {
             return false;
         }
         if ($this->container['generation'] === null) {
