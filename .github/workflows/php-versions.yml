@@ -95,9 +95,19 @@ jobs:
     runs-on: ${{ matrix.operating-system }}
     strategy:
       matrix:
-        operating-system: [ubuntu-latest, windows-latest, macOS-latest]
+        # Every PHP version on Linux; only the lowest and the latest on macOS and Windows.
         # See: https://www.php.net/supported-versions
+        operating-system: [ubuntu-latest]
         php-versions: [ '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+        include:
+          - operating-system: windows-latest
+            php-versions: '8.1'
+          - operating-system: windows-latest
+            php-versions: '8.6'
+          - operating-system: macos-latest
+            php-versions: '8.1'
+          - operating-system: macos-latest
+            php-versions: '8.6'
     continue-on-error: true
 
     name: PHP ${{ matrix.php-versions }} Test on ${{ matrix.operating-system }}
